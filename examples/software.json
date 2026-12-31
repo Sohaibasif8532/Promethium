@@ -1,0 +1,12 @@
+{
+  "name": "Developer and QA",
+  "template": "software",
+  "max_attempts": 2,
+  "agent": {
+    "name": "Software delivery team",
+    "role": "Implement the fixed count_vowels fixture and revise after QA feedback.",
+    "model": "demo",
+    "skills": ["develop", "review"],
+    "tools": ["write_code", "run_qa"]
+  }
+}

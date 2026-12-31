@@ -1,0 +1,11 @@
+{
+  "name": "Support triage",
+  "template": "support",
+  "agent": {
+    "name": "Support triage agent",
+    "role": "Classify inbound support requests and draft replies for review.",
+    "model": "demo",
+    "skills": ["classify", "draft"],
+    "tools": ["read_inbox", "knowledge", "draft_reply"]
+  }
+}

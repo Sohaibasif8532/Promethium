@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promethium · Agent Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#111;--panel:#1a1a1a;--line:#343434;--text:#e5e5ec;--muted:#a2a2ad;--rose:#ff9fae;--lilac:#e8c5f4}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px}
+header{max-width:1120px;margin:auto;padding:32px 24px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line)}
+.brand{font-weight:650;letter-spacing:.09em}.mark{display:inline-block;width:14px;height:14px;border-radius:5px 8px 8px 5px;background:linear-gradient(130deg,var(--lilac),var(--rose));margin-right:10px}.pill{font-size:12px;color:var(--lilac);border:1px solid #554652;border-radius:99px;padding:6px 12px}
+main{max-width:1120px;margin:0 auto;padding:48px 24px 64px}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.045em;line-height:1.05;margin:0 0 12px;font-weight:650}h2{font-size:21px;margin:0 0 4px;letter-spacing:-.025em}p{color:var(--muted);line-height:1.6;margin:8px 0 20px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--rose);margin-bottom:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.panel{background:linear-gradient(150deg,#232323,#171717 75%);border:1px solid #404040;border-radius:16px;padding:24px;box-shadow:inset 0 1px 0 #ffffff0c,0 16px 50px #0003}
+label{display:block;color:#d8d8e0;font-size:13px;font-weight:550;margin:16px 0 7px}input,select,textarea{width:100%;border:1px solid #414141;border-radius:8px;background:#151515;color:var(--text);padding:11px;font:inherit}textarea{min-height:76px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--lilac);outline-offset:1px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{margin:0;border:1px solid #414141;border-radius:8px;padding:9px;background:#181818;font-weight:400;display:flex;align-items:center;gap:8px}.chips input{width:auto;accent-color:var(--rose)}
+button{cursor:pointer;display:inline-flex;gap:10px;align-items:center;font:inherit;font-weight:600;border:1px solid #6b5265;border-radius:9px;background:linear-gradient(135deg,#eac7f1,#ff9fab);color:#201720;padding:11px 15px;min-height:44px}button.secondary{background:#222;color:var(--text);border:1px solid #414141}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible{outline:2px solid white;outline-offset:3px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.status{min-height:22px;font-size:13px;color:var(--lilac)}.error{color:#ff9f9f}
+.trace{list-style:none;margin:18px 0;padding:0}.trace li{position:relative;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #333;padding:12px 0;font-size:13px}.trace li b{font-variant-numeric:tabular-nums;color:var(--rose);width:24px;flex-shrink:0}.trace li strong{min-width:110px;font-weight:550}.trace li span{color:var(--muted)}.artifact{background:#151515;border:1px solid #353535;border-radius:9px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:12px;color:#e2e2e9}.hide{display:none}
+footer{max-width:1120px;border-top:1px solid var(--line);margin:auto;padding:20px 24px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding-top:30px}.panel{padding:18px}.trace li{flex-wrap:wrap}.trace li strong{min-width:70px}header{padding:20px 18px}}
+</style></head>
+<body>
+<header><div class="brand"><span class="mark"></span>PROMETHIUM</div><span class="pill">LOCAL REFERENCE</span></header>
+<main><div class="eyebrow">Agent Studio / Generative Agents as a Service</div>
+<h1>Design agents.<br>Put them to work.</h1>
+<p>Configure an agent, publish an immutable deployment, then invoke a sample workflow and inspect its execution.</p>
+<div class="grid">
+<section class="panel" aria-labelledby="build-title"><div class="eyebrow">01 / Design</div><h2 id="build-title">Configure your agent</h2><p>Choose a template, model, skills and permitted tools.</p>
+<label for="template">Workflow template</label><select id="template"></select>
+<label for="deploy-name">Deployment name</label><input id="deploy-name" maxlength="80">
+<label for="agent-name">Agent name</label><input id="agent-name" maxlength="80">
+<label for="role">Role and instructions</label><textarea id="role" maxlength="1000"></textarea>
+<label for="provider">Model</label><select id="provider"></select>
+<label>Skills</label><div class="chips" id="skills"></div>
+<label>Permitted tools</label><div class="chips" id="tools"></div>
+<div class="actions"><button id="publish">Publish deployment →</button></div><div id="deploy-status" class="status" role="status"></div>
+</section>
+<section class="panel" aria-labelledby="run-title"><div class="eyebrow">02 / Deploy</div><h2 id="run-title">Invoke a workflow</h2>
+<p>The offline demo records proposals locally. It cannot send emails or push code to GitHub.</p>
+<label for="deployments">Published deployment</label><select id="deployments"><option value="">Publish an agent first</option></select>
+<label for="event">Incoming event</label><textarea id="event" maxlength="4000">My card was charged but my order is not confirmed.</textarea>
+<div class="actions"><button id="invoke">Run agent →</button></div><div class="status" id="run-status" role="status">Waiting for a deployment.</div>
+<ol class="trace" id="trace" aria-label="Execution trace"></ol>
+<div class="hide" id="artifact-wrap"><label>Proposed artifact</label><pre class="artifact" id="artifact"></pre></div>
+<div id="decision" class="actions hide"><button id="approve">Approve local draft</button><button id="reject" class="secondary">Reject</button></div>
+</section>
+</div></main>
+<footer>Promethium · Offline mode uses deterministic synthetic samples. Explicitly enabled live models send entered text to the selected provider. This local reference does not provide account security or production connectors.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let templates=[], models=[], deployments=[], runId=null, busy=false;
+async function api(path,opts={}){const res=await fetch(path,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});const d=await res.json();if(!res.ok)throw Error(typeof d.detail==='string'?d.detail:JSON.stringify(d.detail));return d}
+const status=(id,msg,err=false)=>{$(id).textContent=msg;$(id).classList.toggle('error',err)};
+function options(select,items){select.replaceChildren();for(const [value,text] of items){const option=document.createElement('option');option.value=value;option.textContent=text;select.append(option)}}
+function chips(id,values){$(id).replaceChildren();for(const name of values){const l=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=true;input.value=name;l.append(input,document.createTextNode(name.replaceAll('_',' ')));$(id).append(l)}}
+function selected(id){return [...$(id).querySelectorAll('input:checked')].map(x=>x.value)}
+function choose(){const t=templates.find(x=>x.template===$('template').value)||templates[0];$('deploy-name').value=t.name;$('agent-name').value=t.agent.name;$('role').value=t.agent.role;options($('provider'),(t.template==='software'?['demo']:models).map(x=>[x,x==='demo'?'Offline demo':x]));chips('skills',t.agent.skills);chips('tools',t.agent.tools)}
+async function refreshDeployments(id){deployments=await api('/api/deployments');options($('deployments'),deployments.length?deployments.map(x=>[x.id,x.deployment.name+' · '+x.deployment.agent.model]):[['','Publish an agent first']]);if(id)$('deployments').value=id;setEvent()}
+function setEvent(){const d=deployments.find(x=>x.id===$('deployments').value);if(d)$('event').value=d.deployment.template==='software'?'Build count_vowels for the fixed example.':'My card was charged but my order is not confirmed.'}
+function display(run){runId=run.id;status('run-status',run.status.replaceAll('_',' '));$('trace').replaceChildren();for(const e of run.events){const li=document.createElement('li'),b=document.createElement('b'),strong=document.createElement('strong'),span=document.createElement('span');b.textContent=String(e.step).padStart(2,'0');strong.textContent=e.node.replaceAll('_',' ');span.textContent=e.detail;li.append(b,strong,span);$('trace').append(li)}$('artifact-wrap').classList.toggle('hide',!run.artifact);$('artifact').textContent=JSON.stringify({artifact:run.artifact,qa:run.qa,outbox:run.outbox},null,2);$('decision').classList.toggle('hide',run.status!=='awaiting_approval')}
+async function perform(id,fn){if(busy)return;busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);try{await fn()}catch(e){status(id,e.message,true)}finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false)}}
+$('template').addEventListener('change',choose);$('deployments').addEventListener('change',setEvent)
+$('publish').addEventListener('click',()=>perform('deploy-status',async()=>{status('deploy-status','Publishing…');const data={name:$('deploy-name').value,template:$('template').value,agent:{name:$('agent-name').value,role:$('role').value,model:$('provider').value,skills:selected('skills'),tools:selected('tools')}};const d=await api('/api/deployments',{method:'POST',body:JSON.stringify(data)});await refreshDeployments(d.id);status('deploy-status','Published · '+d.id.slice(0,8))}))
+$('invoke').addEventListener('click',()=>perform('run-status',async()=>{const id=$('deployments').value;if(!id)throw Error('Publish an agent first');status('run-status','Running…');display(await api('/api/deployments/'+id+'/invoke',{method:'POST',body:JSON.stringify({event:$('event').value,event_id:crypto.randomUUID()})}))}))
+for(const [id,approved] of [['approve',true],['reject',false]])$(id).addEventListener('click',()=>perform('run-status',async()=>display(await api('/api/runs/'+runId+'/decision',{method:'POST',body:JSON.stringify({approved})}))))
+(async()=>{try{const x=await api('/api/templates');templates=x.templates;models=x.models;options($('template'),templates.map(t=>[t.template,t.name]));choose();await refreshDeployments()}catch(e){status('deploy-status',e.message,true)}})()
+</script>
+</body></html>
